@@ -1,0 +1,77 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "打开 Cocos 3D 工程",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/tools/creator.mjs",
+        "open"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "检查 TypeScript",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/tools/creator.mjs",
+        "check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "构建 Web 试玩版",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/tools/creator.mjs",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "打包 Windows 离线试玩版",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/tools/package.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "构建 Web 试玩版",
+      "problemMatcher": []
+    },
+    {
+      "label": "测试移动与镜头",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/tools/test-walk.mjs"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "预览已构建的 Web 试玩版",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/tools/preview.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

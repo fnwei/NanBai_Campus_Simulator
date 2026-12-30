@@ -1,0 +1,36 @@
+# Source photography, local tools and packaged builds
+/素材/
+/.local/
+/dist/
+
+# Local design notes, reference sheets and posting drafts
+/本地开发说明.md
+/分模块优化工作目录.md
+/开发计划.md
+/南白中学模拟器-设计草案.md
+/校园布局图片集.md
+/校园资料与路线核对表.md
+/v1.1-工作目录.md
+/v1.2.0-会话交接.md
+/docs/共创/
+/docs/v0.3/
+/docs/v1.1.0/
+/docs/v1.2.0/
+/tools/prepare-route-map.mjs
+/tools/share.mjs
+
+# Generated Cocos Creator files
+/game/build/
+/game/library/
+/game/local/
+/game/temp/
+/game/profiles/
+/game/.creator/asset-template/typescript/*.url
+node_modules/
+
+# Machine-specific files
+.env
+.env.local
+*.log
+Thumbs.db
+.DS_Store

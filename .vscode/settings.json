@@ -1,0 +1,23 @@
+{
+  "files.exclude": {
+    "**/.local": true,
+    "game/library": true,
+    "game/temp": true,
+    "game/profiles": true,
+    "game/local": true
+  },
+  "files.watcherExclude": {
+    "**/.local/**": true,
+    "**/game/library/**": true,
+    "**/game/temp/**": true,
+    "**/game/build/**": true
+  },
+  "search.exclude": {
+    "**/.local": true,
+    "**/game/build": true,
+    "**/game/library": true,
+    "**/game/temp": true
+  },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "files.encoding": "utf8"
+}

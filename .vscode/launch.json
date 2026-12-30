@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "NZ模拟器 · 离线预览",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/preview.mjs",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "outputCapture": "std",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Preview: (http://127\\.0\\.0\\.1:[0-9]+/)",
+        "uriFormat": "%s"
+      },
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "调试 Cocos 编辑器预览",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:7456/",
+      "webRoot": "${workspaceFolder}/game"
+    }
+  ]
+}
