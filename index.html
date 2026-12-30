@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+
+    <title>NZ模拟器 · 遵义市南白中学</title>
+
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,viewport-fit=cover"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="full-screen" content="yes"/>
+    
+    <meta name="x5-fullscreen" content="true"/>
+    <meta name="360-fullscreen" content="true"/>
+
+    <meta name="renderer" content="webkit"/>
+    <meta name="force-rendering" content="webkit"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+
+    <link rel="stylesheet" type="text/css" href="./style.css"/>
+    <link rel="icon" href="favicon.ico"/>
+  <style>html,body{height:100%;overflow:hidden;background:#172d32}body>.header,body>.footer{display:none}#GameDiv{border:0;border-radius:0;box-shadow:none}</style>
+    <meta name="theme-color" content="#17483f">
+    <meta name="description" content="Walk through Zunyi Nanbai High School, shoot hoops and collect five photo postcards. Play NZ Simulator in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fnwei.github.io/NanBai_Campus_Simulator/">
+    <meta property="og:title" content="NZ模拟器 · NZ Simulator">
+    <meta property="og:description" content="Walk through Zunyi Nanbai High School, shoot hoops and collect five photo postcards. Play NZ Simulator in your browser.">
+    <meta property="og:image" content="https://fnwei.github.io/NanBai_Campus_Simulator/share.png">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:image:alt" content="The entrance to Nanbai High School in NZ Simulator">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://fnwei.github.io/NanBai_Campus_Simulator/">
+    <link rel="stylesheet" href="./play.css">
+  </head>
+  <body>
+    <h1 class="header">NZ模拟器</h1>
+
+    <div id="GameDiv" cc_exact_fit_screen="true" style="width: 1280px; height: 720px;">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" width="1280" height="720" tabindex="99"></canvas>
+      </div>
+    </div>
+    <p class="footer">
+      Created with <a href="https://www.cocos.com/products" title="Cocos Creator">Cocos Creator</a>
+    </p>
+    <div id="nz-start" role="status" aria-live="polite">
+  <strong><span>NZ</span>模拟器</strong>
+  <p id="nz-state">正在加载校园…</p>
+  <div id="nz-help" hidden>
+    <p>在 QQ 里打不开？点右上角菜单，用系统浏览器打开。</p>
+    <button type="button" id="nz-retry">重新加载</button>
+    <a href="https://github.com/fnwei/NanBai_Campus_Simulator/releases/latest">Windows 版</a>
+  </div>
+  <noscript>请开启 JavaScript，或在系统浏览器中打开游戏。</noscript>
+</div>
+<script>
+(() => {
+  const status = document.getElementById('nz-start');
+  const message = document.getElementById('nz-state');
+  function help(text) {
+    message.textContent = text;
+    document.getElementById('nz-help').hidden = false;
+  }
+  document.getElementById('nz-retry').onclick = () => location.reload();
+  // Embedded browsers can expose the WebGL types but reject context creation.
+  // Test a tiny, separate canvas so the engine can still choose its attributes.
+  function supports3D() {
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 1;
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (!gl) return false;
+    const release = gl.getExtension('WEBGL_lose_context');
+    if (release) release.loseContext();
+    return true;
+  }
+  if (!supports3D()) {
+    document.getElementById('GameCanvas').hidden = true;
+    help('当前浏览器无法使用 WebGL，请换用支持 3D 的浏览器。');
+    return;
+  }
+  const slow = setTimeout(() => help('加载时间较长，可以继续等待或重新加载。'), 30000);
+  function failed(event) {
+    if (event.target instanceof HTMLScriptElement) {
+      clearTimeout(slow);
+      help('游戏资源加载失败，请检查网络后重试。');
+    }
+  }
+  window.addEventListener('error',failed,true);
+  const ready = new MutationObserver(() => {
+    if (!document.getElementById('nb-ui')) return;
+    ready.disconnect();
+    clearTimeout(slow);
+    window.removeEventListener('error',failed,true);
+    status.remove();
+  });
+  ready.observe(document.body,{childList:true});
+})();
+</script>
+
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>    
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    if (!document.getElementById('GameCanvas').hidden) System.import('./index.js').catch(function(err) { console.error(err); })
+</script>
+  </body>
+</html>
