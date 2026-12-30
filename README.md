@@ -1,14 +1,20 @@
 # NZ Simulator · NZ模拟器
 
-**[Download the Windows playtest](https://github.com/fnwei/NanBai_Campus_Simulator/releases/download/v1.2.10/NZ-Simulator-v1.2.10-Windows.zip)** · [Release notes](https://github.com/fnwei/NanBai_Campus_Simulator/releases/tag/v1.2.10) · [Report a bug or suggest an idea](https://github.com/fnwei/NanBai_Campus_Simulator/issues/new/choose)
+**[Play in your browser](https://fnwei.github.io/NanBai_Campus_Simulator/)** · [Download for Windows](https://github.com/fnwei/NanBai_Campus_Simulator/releases/download/v1.2.10/NZ-Simulator-v1.2.10-Windows.zip) · [Release notes](https://github.com/fnwei/NanBai_Campus_Simulator/releases/tag/v1.2.10) · [Report a bug or suggest an idea](https://github.com/fnwei/NanBai_Campus_Simulator/issues/new/choose)
 
 NZ Simulator is an unofficial, single-player recreation of **Zunyi Nanbai High School**. Walk through the front gate, follow the flowering trees up to Qilin Square, or take the long way around the lake. The campus is built in a low-poly style with TypeScript and Cocos Creator.
 
-![Looking through the green front gate toward the flags and the glass building](docs/screenshots/school-gate.png)
+[![Looking through the green front gate toward the flags and the glass building](docs/screenshots/school-gate.png)](https://fnwei.github.io/NanBai_Campus_Simulator/)
 
-## Play on Windows
+## Play in your browser
 
-The game runs offline in a desktop browser. The interface, dialogue and campus signs are in **Simplified Chinese**.
+[Open NZ Simulator](https://fnwei.github.io/NanBai_Campus_Simulator/) on a phone or computer. The game starts at the school gate on your first visit. No account or installation is required. The interface, dialogue and campus signs are in **Simplified Chinese**.
+
+On a phone, move with the stick on the left and drag the view to look around. Tap **地图** to pick a landmark. On a computer, use **W A S D** to walk and **M** for the map. If a chat app's built-in browser blocks WebGL, open the link in your phone's browser from the chat app's menu.
+
+Your progress and photos stay in the browser you use to play. The online and offline versions keep separate saves.
+
+## Play offline on Windows
 
 1. Download **NZ-Simulator-v1.2.10-Windows.zip** from [Releases](https://github.com/fnwei/NanBai_Campus_Simulator/releases/tag/v1.2.10). The *Source code* archives are for developers.
 2. Extract the entire ZIP. Keep `NZ模拟器.exe` next to the `web` folder.
@@ -70,6 +76,10 @@ node tools/preview.mjs
 ```
 
 Visit the address printed by the preview server. Press Ctrl+C to stop it. To package the built game for Windows, run `node tools/package.mjs --release`. The resulting ZIP is written to `dist/`.
+
+### GitHub Pages
+
+After building the game, run `node tools/pages.mjs` to prepare the static site in `dist/gh-pages/`. The script adds the mobile layout, loading messages and link preview image. GitHub Pages serves the root of the `gh-pages` branch. Include the hidden `.nojekyll` file so the engine's modules with leading underscores are served. The staging command does not publish changes.
 
 ### Where to start in the code
 

@@ -1,0 +1,42 @@
+/* Leave the engine splash visible while loading. No extra start button. */
+#nz-start {
+  position:fixed; z-index:5; left:50%; transform:translateX(-50%);
+  bottom:max(5vh,env(safe-area-inset-bottom)); width:max-content; max-width:88vw;
+  padding:12px 22px; box-sizing:border-box; text-align:center;
+  background:#123731ed; color:#fff9e9; border-radius:16px;
+  font:14px/1.5 "Microsoft YaHei",sans-serif;
+}
+#nz-start strong { font:bold 22px/1.25 KaiTi,serif; letter-spacing:.08em }
+#nz-start strong span { color:#ffdb8e; font:italic 900 24px/1 Arial,sans-serif; margin-right:5px }
+#nz-start p { margin:5px 0 0 }
+#nz-help button,#nz-help a {
+  color:#163c35; font:inherit; text-decoration:none; display:inline-block;
+  padding:9px 12px; border:0; border-radius:9px; background:#ffdb8e; margin:12px 3px 0; cursor:pointer;
+}
+#nz-help a { background:#fff9e9 }
+html,body { overscroll-behavior:none }
+/* The desktop template can retain its initial inline height after phone rotation.
+   Match the CSS box to the viewport. Cocos manages the drawing buffer. */
+#GameDiv {
+  position:fixed !important; inset:0; margin:0;
+  width:100% !important; height:100% !important; height:100dvh !important;
+}
+#Cocos3dGameContainer,#GameCanvas { width:100% !important; height:100% !important }
+#GameCanvas { touch-action:none }
+#nb-ui #nb-hud header {
+  top:max(var(--gap),env(safe-area-inset-top));
+  left:max(var(--gap),env(safe-area-inset-left));
+  right:max(var(--gap),env(safe-area-inset-right));
+}
+@media (pointer:coarse) {
+  #nb-ui #nb-hud .touch {
+    left:max(18px,env(safe-area-inset-left)); right:max(18px,env(safe-area-inset-right));
+    bottom:max(20px,env(safe-area-inset-bottom));
+  }
+  #nb-ui button { touch-action:manipulation }
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:550px) {
+  #nb-ui #nb-hud .stack { bottom:max(15px,env(safe-area-inset-bottom)); gap:4px }
+  #nb-ui #nb-hud .alert { max-width:calc(100vw - 310px); font-size:12px; padding:6px 10px }
+  #nb-ui #nb-hud .meter { width:min(227px,calc(100vw - 336px)) }
+}

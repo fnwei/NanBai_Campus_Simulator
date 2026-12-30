@@ -1,0 +1,53 @@
+<div id="nz-start" role="status" aria-live="polite">
+  <strong><span>NZ</span>模拟器</strong>
+  <p id="nz-state">正在加载校园…</p>
+  <div id="nz-help" hidden>
+    <p>在 QQ 里打不开？点右上角菜单，用系统浏览器打开。</p>
+    <button type="button" id="nz-retry">重新加载</button>
+    <a href="https://github.com/fnwei/NanBai_Campus_Simulator/releases/latest">Windows 版</a>
+  </div>
+  <noscript>请开启 JavaScript，或在系统浏览器中打开游戏。</noscript>
+</div>
+<script>
+(() => {
+  const status = document.getElementById('nz-start');
+  const message = document.getElementById('nz-state');
+  function help(text) {
+    message.textContent = text;
+    document.getElementById('nz-help').hidden = false;
+  }
+  document.getElementById('nz-retry').onclick = () => location.reload();
+  // Embedded browsers can expose the WebGL types but reject context creation.
+  // Test a tiny, separate canvas so the engine can still choose its attributes.
+  function supports3D() {
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 1;
+    const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+    if (!gl) return false;
+    const release = gl.getExtension('WEBGL_lose_context');
+    if (release) release.loseContext();
+    return true;
+  }
+  if (!supports3D()) {
+    document.getElementById('GameCanvas').hidden = true;
+    help('当前浏览器无法使用 WebGL，请换用支持 3D 的浏览器。');
+    return;
+  }
+  const slow = setTimeout(() => help('加载时间较长，可以继续等待或重新加载。'), 30000);
+  function failed(event) {
+    if (event.target instanceof HTMLScriptElement) {
+      clearTimeout(slow);
+      help('游戏资源加载失败，请检查网络后重试。');
+    }
+  }
+  window.addEventListener('error',failed,true);
+  const ready = new MutationObserver(() => {
+    if (!document.getElementById('nb-ui')) return;
+    ready.disconnect();
+    clearTimeout(slow);
+    window.removeEventListener('error',failed,true);
+    status.remove();
+  });
+  ready.observe(document.body,{childList:true});
+})();
+</script>
