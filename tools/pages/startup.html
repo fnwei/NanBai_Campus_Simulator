@@ -33,6 +33,18 @@
     help('当前浏览器无法使用 WebGL，请换用支持 3D 的浏览器。');
     return;
   }
+  // Keep the engine in charge of execution. Match its request mode so the
+  // same responses can be used by SystemJS, Cocos and the image loader.
+  const files = /* startupFiles */ [];
+  for (const file of files) {
+    if (!window.WebAssembly && /\.wasm|\/spine-/.test(file)) continue;
+    const hint = document.createElement('link');
+    hint.rel = 'preload';
+    hint.as = file.endsWith('.js') ? 'script' : file.endsWith('.png') ? 'image' : 'fetch';
+    if (hint.as !== 'script' || file.startsWith('assets/')) hint.crossOrigin = 'anonymous';
+    hint.href = './'+file;
+    document.head.appendChild(hint);
+  }
   const slow = setTimeout(() => help('加载时间较长，可以继续等待或重新加载。'), 30000);
   function failed(event) {
     if (event.target instanceof HTMLScriptElement) {
