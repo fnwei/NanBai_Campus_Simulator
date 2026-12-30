@@ -80,6 +80,18 @@
     help('当前浏览器无法使用 WebGL，请换用支持 3D 的浏览器。');
     return;
   }
+  // Keep the engine in charge of execution. Match its request mode so the
+  // same responses can be used by SystemJS, Cocos and the image loader.
+  const files = ["src/import-map.json","index.js","application.js","cocos-js/cc.js","src/settings.json","src/effect.bin","src/chunks/bundle.js","cocos-js/_virtual_cc-CArsJ5Rl.js","assets/internal/config.json","assets/internal/index.js","assets/internal/import/07/07d3aae9f.json","assets/main/config.json","assets/main/index.js","assets/main/import/06/0699aaa4c.json","assets/main/import/0e/0ee34bd40.json","cocos-js/assets/bullet.release.wasm-BIzkn7bF.wasm","cocos-js/assets/spine-CC34fKUR.wasm","cocos-js/bullet.release.wasm-BOgvux-R.js","cocos-js/bullet.release.wasm-mT4aJDLq.js","cocos-js/spine-BGFFnNyc.js","cocos-js/spine.wasm-D2KkhhGP.js","assets/main/native/12/1263d74c-8167-4928-91a6-4e2672411f47@a804a.bin","assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@40c10.png","assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@74afd.png","assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@7d38f.png","assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@8fd34.png","assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@bb97f.png","assets/main/native/6f/6f01cf7f-81bf-4a7e-bd5d-0afc19696480@b47c0@e9a6d.png","assets/main/native/d0/d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0@40c10.png","assets/main/native/d0/d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0@74afd.png","assets/main/native/d0/d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0@7d38f.png","assets/main/native/d0/d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0@8fd34.png","assets/main/native/d0/d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0@bb97f.png","assets/main/native/d0/d032ac98-05e1-4090-88bb-eb640dcb5fc1@b47c0@e9a6d.png"];
+  for (const file of files) {
+    if (!window.WebAssembly && /\.wasm|\/spine-/.test(file)) continue;
+    const hint = document.createElement('link');
+    hint.rel = 'preload';
+    hint.as = file.endsWith('.js') ? 'script' : file.endsWith('.png') ? 'image' : 'fetch';
+    if (hint.as !== 'script' || file.startsWith('assets/')) hint.crossOrigin = 'anonymous';
+    hint.href = './'+file;
+    document.head.appendChild(hint);
+  }
   const slow = setTimeout(() => help('加载时间较长，可以继续等待或重新加载。'), 30000);
   function failed(event) {
     if (event.target instanceof HTMLScriptElement) {
